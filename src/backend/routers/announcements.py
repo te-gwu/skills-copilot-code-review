@@ -76,7 +76,7 @@ def create_announcement(
     }
     result = announcements_collection.insert_one(doc)
     doc["id"] = str(result.inserted_id)
-    del doc["_id"]
+    doc.pop("_id", None)
     return doc
 
 
