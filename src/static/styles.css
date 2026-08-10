@@ -665,10 +665,280 @@ footer {
   background-color: rgba(255, 255, 255, 0.3);
 }
 
+/* ── Announcement banner ─────────────────────────────────────────────────── */
+#announcements-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .announcement-banner {
-  background-color: var(--success);
-  color: var(--primary-text);
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+  color: #ffffff;
   text-align: center;
-  padding: 15px;
-  font-weight: bold;
+  padding: 10px 48px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.2px;
+  position: relative;
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Manage Announcements button ─────────────────────────────────────────── */
+#manage-announcements-button {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  transition: background-color 0.2s;
+}
+
+#manage-announcements-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Announcements management modal ─────────────────────────────────────── */
+.announcements-modal-content {
+  max-width: 620px;
+  width: 95%;
+  max-height: 88vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.close-announcements-modal {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  line-height: 1;
+  background: none;
+  border: none;
+}
+
+.announcements-modal-content h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+  padding-right: 24px;
+}
+/* List of existing announcements */
+#announcements-list-container {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#announcements-manage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.no-announcements {
+  padding: 14px 16px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.announcement-manage-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.2s;
+}
+
+.announcement-manage-item:last-child {
+  border-bottom: none;
+}
+
+.announcement-manage-item:hover {
+  background-color: var(--background);
+}
+
+.announcement-manage-item.expired {
+  opacity: 0.6;
+}
+
+.ann-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ann-message {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.ann-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ann-status {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.active-label   { background-color: var(--success-light); color: var(--success); }
+.expired-label  { background-color: var(--error-light);   color: var(--error); }
+.scheduled-label { background-color: var(--warning-light); color: var(--warning); }
+
+.ann-date-range {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.date-arrow {
+  color: var(--border);
+}
+
+.ann-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  background-color: var(--background);
+  border-color: var(--border-focus);
+}
+
+.icon-btn.danger:hover {
+  background-color: var(--error-light);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Form section inside modal */
+.announcements-form-section {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  background-color: var(--background);
+}
+
+.announcements-form-section h4 {
+  color: var(--primary);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  resize: vertical;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group textarea:focus,
+.form-group input[type="date"]:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.1);
+}
+
+.form-group input[type="date"] {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.required {
+  color: var(--error);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.secondary-btn {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+  background-color: var(--border-light);
+}
+
+/* Loading text inside list container */
+#announcements-loading {
+  padding: 14px 16px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
 }
