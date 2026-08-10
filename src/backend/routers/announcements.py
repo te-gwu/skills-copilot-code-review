@@ -7,7 +7,7 @@ from bson import ObjectId
 from fastapi import APIRouter, HTTPException, Query
 from typing import Any, Dict, List, Optional
 
-from ..database import announcements_collection, teachers_collection
+from ..database import announcements_collection, teachers_collection, verify_password
 
 router = APIRouter(
     prefix="/announcements",
@@ -21,11 +21,11 @@ def _serialize(doc: Dict) -> Dict:
     return doc
 
 
-def _require_teacher(teacher_username: Optional[str]):
-    if not teacher_username:
+def _require_teacher(teacher_username: Optional[str], teacher_password: Optional[str] = None):
+    if not teacher_username or not teacher_password:
         raise HTTPException(status_code=401, detail="Authentication required")
     teacher = teachers_collection.find_one({"_id": teacher_username})
-    if not teacher:
+    if not teacher or not verify_password(teacher.get("password", ""), teacher_password):
         raise HTTPException(status_code=401, detail="Invalid teacher credentials")
 
 
@@ -45,9 +45,9 @@ def get_active_announcements():
 
 
 @router.get("/all", response_model=List[Dict[str, Any]])
-def get_all_announcements(teacher_username: str = Query(...)):
+def get_all_announcements(teacher_username: str = Query(...), teacher_password: str = Query(...)):
     """Return all announcements (teacher only)."""
-    _require_teacher(teacher_username)
+    _require_teacher(teacher_username, teacher_password)
     return [_serialize(doc) for doc in announcements_collection.find()]
 
 
@@ -56,10 +56,11 @@ def create_announcement(
     message: str,
     expiration_date: str,
     start_date: Optional[str] = None,
-    teacher_username: str = Query(...)
+    teacher_username: str = Query(...),
+    teacher_password: str = Query(...)
 ):
     """Create a new announcement (teacher only)."""
-    _require_teacher(teacher_username)
+    _require_teacher(teacher_username, teacher_password)
 
     # Validate dates
     try:
@@ -86,10 +87,11 @@ def update_announcement(
     message: str,
     expiration_date: str,
     start_date: Optional[str] = None,
-    teacher_username: str = Query(...)
+    teacher_username: str = Query(...),
+    teacher_password: str = Query(...)
 ):
     """Update an existing announcement (teacher only)."""
-    _require_teacher(teacher_username)
+    _require_teacher(teacher_username, teacher_password)
 
     try:
         oid = ObjectId(announcement_id)
@@ -119,10 +121,11 @@ def update_announcement(
 @router.delete("/{announcement_id}")
 def delete_announcement(
     announcement_id: str,
-    teacher_username: str = Query(...)
+    teacher_username: str = Query(...),
+    teacher_password: str = Query(...)
 ):
     """Delete an announcement (teacher only)."""
-    _require_teacher(teacher_username)
+    _require_teacher(teacher_username, teacher_password)
 
     try:
         oid = ObjectId(announcement_id)

@@ -188,9 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      // Login successful
-      currentUser = data;
-      localStorage.setItem("currentUser", JSON.stringify(data));
+      // Login successful - store password for authenticated API calls
+      currentUser = { ...data, password };
+      localStorage.setItem("currentUser", JSON.stringify(currentUser));
       updateAuthUI();
       closeLoginModalHandler();
       showMessage(`Welcome, ${currentUser.display_name}!`, "success");
@@ -910,7 +910,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const response = await fetch(
-        `/announcements/all?teacher_username=${encodeURIComponent(currentUser.username)}`
+        `/announcements/all?teacher_username=${encodeURIComponent(currentUser.username)}&teacher_password=${encodeURIComponent(currentUser.password)}`
       );
       if (!response.ok) throw new Error("Failed to fetch");
       const announcements = await response.json();
@@ -1015,6 +1015,7 @@ document.addEventListener("DOMContentLoaded", () => {
       message: announcementMessage.value,
       expiration_date: announcementExpiryDate.value,
       teacher_username: currentUser.username,
+      teacher_password: currentUser.password,
     });
     if (announcementStartDate.value) {
       params.append("start_date", announcementStartDate.value);
@@ -1050,7 +1051,7 @@ document.addEventListener("DOMContentLoaded", () => {
       async () => {
         try {
           const response = await fetch(
-            `/announcements/${encodeURIComponent(ann.id)}?teacher_username=${encodeURIComponent(currentUser.username)}`,
+            `/announcements/${encodeURIComponent(ann.id)}?teacher_username=${encodeURIComponent(currentUser.username)}&teacher_password=${encodeURIComponent(currentUser.password)}`,
             { method: "DELETE" }
           );
           if (!response.ok) {
