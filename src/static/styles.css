@@ -714,13 +714,24 @@ footer {
   gap: 16px;
 }
 
+.close-announcements-modal {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  line-height: 1;
+  background: none;
+  border: none;
+}
+
 .announcements-modal-content h3 {
   color: var(--primary);
   font-size: 1.2rem;
   margin-bottom: 4px;
   padding-right: 24px;
 }
-
 /* List of existing announcements */
 #announcements-list-container {
   border: 1px solid var(--border);
