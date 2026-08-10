@@ -188,9 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      // Login successful - store password for authenticated API calls
+      // Login successful - keep password in memory only; do not persist to localStorage
       currentUser = { ...data, password };
-      localStorage.setItem("currentUser", JSON.stringify(currentUser));
+      localStorage.setItem("currentUser", JSON.stringify(data));
       updateAuthUI();
       closeLoginModalHandler();
       showMessage(`Welcome, ${currentUser.display_name}!`, "success");
